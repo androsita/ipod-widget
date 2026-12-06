@@ -12,7 +12,7 @@ body{padding:10px}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
 .w{--b:linear-gradient(160deg,#ececec,#cfcfcf 55%,#c0c0c0);--wh:radial-gradient(circle at 50% 35%,#fff,#e9e9e9);--ic:#8c8c8c;--ct:radial-gradient(circle at 50% 30%,#f7f7f7,#d9d9d9);--tx:#444;--ring:#f4f4f4;
- container-type:inline-size;width:100%;max-width:560px;margin:0 auto;aspect-ratio:2.13/1;min-height:215px;perspective:1600px;position:relative}
+ container-type:inline-size;width:100%;max-width:560px;margin:0 auto;aspect-ratio:2.13/1;perspective:1600px;position:relative}
 .card{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.1,.2,1)}
 .w.flip .card{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7cqw;background:var(--b);
@@ -35,7 +35,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .bar{display:flex;align-items:center;gap:1.6cqw;font-size:2.7cqw;font-variant-numeric:tabular-nums;margin-top:1.4cqw}
 .bar span{min-width:6.8cqw}.bar span:last-child{text-align:right}
 .bar i,.bar em{font-style:normal}
-.trk{flex:1;height:2.6cqw;border-radius:1.3cqw;background:rgba(255,255,255,.28);position:relative;cursor:pointer}
+.trk{--kw:3cqw;flex:1;height:2.6cqw;border-radius:1.3cqw;background:rgba(255,255,255,.28);position:relative;cursor:pointer}
 .trk b{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:1.3cqw;background:rgba(255,255,255,.35)}
 .trk u{position:absolute;top:50%;left:0;width:3cqw;height:3cqw;margin-top:-1.5cqw;border-radius:.7cqw;background:#e8f4ee;box-shadow:0 0 .8cqw rgba(0,0,0,.25)}
 .pz{display:none}.paused .pz{display:inline}
@@ -61,7 +61,28 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .sw{width:max(22px,4.6cqw);height:max(22px,4.6cqw);border-radius:50%;box-shadow:0 0 0 .3cqw rgba(0,0,0,.25),inset 0 0 .6cqw rgba(255,255,255,.6)}
 .sw[aria-pressed=true]{box-shadow:0 0 0 .5cqw var(--tx),0 0 0 .9cqw rgba(255,255,255,.7)}
 .msg{min-height:1.3em;font-size:max(11px,2.4cqw);font-weight:600}
-#ytp{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none}
+#ytp{position:absolute;left:-400px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
+
+/* petite largeur (embed Notion étroit, mobile) : le titre passe sous la pochette */
+@media (max-width:500px){
+ .w{aspect-ratio:1.3/1}
+ .scr{left:3.2%;top:7%;width:56%;height:86%;border-radius:3.2cqw}
+ .lcd{padding:3.2cqw}
+ .top{flex-direction:column;gap:2cqw;overflow:hidden}
+ .art{width:29cqw;height:29cqw;font-size:12cqw;border-radius:2.4cqw}
+ .txt{justify-content:flex-start;gap:.8cqw;width:100%}
+ .ti{font-size:4.6cqw;-webkit-line-clamp:2}
+ .ar{font-size:4cqw}
+ .bar{font-size:3.5cqw;gap:1.8cqw;margin-top:1.6cqw}
+ .bar span{min-width:9cqw}
+ .trk{height:3.4cqw;border-radius:1.7cqw}.trk b{border-radius:1.7cqw}
+ .trk{--kw:4cqw}.trk u{width:4cqw;height:4cqw;margin-top:-2cqw}
+ .wheel{left:79.6%;width:35%}
+ .wl{font-size:4.2cqw}
+ .wb{width:24%;height:24%}.wb svg{width:62%;height:62%}
+ .pv{left:6%;top:38%}.nx{right:6%;top:38%}.pp{left:38%;bottom:4%;width:24%}
+ .form{padding:4cqw 5cqw;gap:2cqw}
+}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
@@ -91,7 +112,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
   <section class="face back" aria-label="Réglages">
    <div class="form">
-     <h1>Charger une vidéo ou une playlist YouTube</h1>
+     <h1>Lien YouTube (vidéo ou playlist)</h1>
      <input type="text" id="url" placeholder="Colle un lien YouTube" aria-label="Lien YouTube" autocomplete="off">
      <div class="row">
        <button class="btn main" id="go">Charger</button>
@@ -229,7 +250,7 @@ setInterval(()=>{
   }
   const f=d?Math.min(1,c/d):0;
   $('#tc').textContent=fmt(c);$('#td').textContent=fmt(d);
-  $('#fill').style.width=f*100+'%';$('#knob').style.left=`calc(${f*100}% - ${f*3}cqw)`;
+  $('#fill').style.width=f*100+'%';$('#knob').style.left=`calc(${f*100}% - ${f} * var(--kw))`;
   $('#lcd').classList.toggle('paused',!!cur&&!playing);
 },400);
 
