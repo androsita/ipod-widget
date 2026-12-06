@@ -24,13 +24,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .w.flip .front{visibility:hidden;transition:visibility 0s .35s}
 
 .scr{position:absolute;left:3.4%;top:9.8%;width:51%;height:79.7%;background:#111;border-radius:2.2cqw;padding:.9cqw;box-shadow:0 0 0 .35cqw var(--ring),0 0 0 .6cqw rgba(0,0,0,.35)}
-.lcd{container-type:size;position:relative;width:100%;height:100%;border-radius:1.5cqw;overflow:hidden;background:#bdbdbd;color:#fff}
-.bg{position:absolute;inset:-6cqw;background:center/cover;filter:blur(5cqw) saturate(.7);opacity:.9}
-.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(235,235,235,.35),rgba(110,110,110,.5))}
+.lcd{container-type:size;position:relative;width:100%;height:100%;border-radius:1.5cqw;overflow:hidden;background:var(--sc,#bdbdbd);color:#fff}
+.bg{position:absolute;inset:-6cqw;background:center/cover;filter:blur(5cqw) saturate(.9);opacity:.62}
+.lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.34))}
 .in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4cqmin 5cqmin;gap:2.2cqmin}
 .aw{flex:1 1 0;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
 .art{width:min(100cqw,100cqh);aspect-ratio:1;border-radius:7cqmin;background:#9a9a9a center/cover;box-shadow:0 .6cqmin 2cqmin rgba(0,0,0,.28);display:grid;place-items:center;font-size:40cqmin;color:#e6e6e6}
 .art.has i{display:none}
+.ti,.ar,.bar{text-shadow:0 .4cqmin 1.6cqmin rgba(0,0,0,.35)}
 .ti{max-width:100%;font-weight:800;font-size:max(11px,7.4cqmin);line-height:1.1;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .ar{max-width:100%;font-weight:500;font-size:max(10px,6cqmin);color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{width:100%;display:flex;align-items:center;gap:2.4cqmin;font-size:max(9px,5.4cqmin);font-variant-numeric:tabular-nums}
@@ -43,10 +44,10 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 .wheel{position:absolute;left:77%;top:49.5%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--wh);color:var(--ic);box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.22),inset 0 0 0 .3cqw rgba(255,255,255,.6)}
 .wl{position:absolute;top:10%;left:0;right:0;text-align:center;font-size:3.2cqw;font-weight:600;letter-spacing:.04em}
-.wb{position:absolute;width:20%;height:20%;display:grid;place-items:center;border-radius:50%}
-.wb svg{width:55%;height:55%;fill:currentColor}
+.wb{position:absolute;display:grid;place-items:center;border-radius:50%;width:22%;height:22%}
+.wb svg{width:max(13px,46%);height:auto;fill:currentColor;display:block}
 .wb:hover{opacity:.65}.wb:active{transform:scale(.9)}
-.pv{left:8%;top:40%}.nx{right:8%;top:40%}.pp{left:39%;bottom:6%;width:22%}.pp svg{width:100%}
+.pv{left:5%;top:39%}.nx{right:5%;top:39%}.pp{left:34%;top:73%;width:32%;height:22%}.pp svg{width:max(18px,48%)}
 .ctr{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:var(--ct);box-shadow:0 .3cqw .8cqw rgba(0,0,0,.25),inset 0 0 0 .25cqw rgba(255,255,255,.5)}
 .ctr:active{transform:scale(.96)}
 
@@ -66,7 +67,6 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 /* le boîtier garde toujours le même format ; seul le contenu de l'écran s'adapte */
 @container (max-width:420px){
- .wl{font-size:4cqw}.wb svg{width:66%;height:66%}
  .form{padding:3cqw 5cqw;gap:1.6cqw}.form h1{display:none}
  .sw{width:18px;height:18px}.msg{min-height:0}
 }
@@ -94,9 +94,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
    </div></div>
    <div class="wheel">
      <div class="wl">MUSIC</div>
-     <button class="wb pv" id="prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M5 5h2.4v14H5zM20 5v14L8.6 12z"/></svg></button>
-     <button class="wb nx" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M16.6 5H19v14h-2.4zM4 5v14l11.4-7z"/></svg></button>
-     <button class="wb pp" id="pp" aria-label="Lecture / pause"><svg viewBox="0 0 34 24"><path d="M5 5v14l11-7zM20 5h3.6v14H20zM26.6 5h3.6v14h-3.6z"/></svg></button>
+     <button class="wb pv" id="prev" aria-label="Précédent"><svg viewBox="4.5 4.5 16 15"><path d="M5 5h2.4v14H5zM20 5v14L8.6 12z"/></svg></button>
+     <button class="wb nx" id="next" aria-label="Suivant"><svg viewBox="3.5 4.5 16 15"><path d="M16.6 5H19v14h-2.4zM4 5v14l11.4-7z"/></svg></button>
+     <button class="wb pp" id="pp" aria-label="Lecture / pause"><svg viewBox="4.5 4.5 26 15"><path d="M5 5v14l11-7zM20 5h3.6v14H20zM26.6 5h3.6v14h-3.6z"/></svg></button>
      <button class="ctr" id="flip" aria-label="Retourner le lecteur"></button>
    </div>
   </section>
@@ -142,7 +142,7 @@ function theme(k,save){
   s.setProperty('--wh',`radial-gradient(circle at 50% 35%,${t[2]})`);
   s.setProperty('--ic',t[3]);
   s.setProperty('--ct',`radial-gradient(circle at 50% 30%,${t[4]})`);
-  s.setProperty('--tx',t[5]);s.setProperty('--ring',t[6]||'#f4f4f4');
+  s.setProperty('--sc',t[1].split(',')[1].split(' ')[0]);s.setProperty('--tx',t[5]);s.setProperty('--ring',t[6]||'#f4f4f4');
   document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
   if(save)try{localStorage.setItem('mp3theme',k)}catch(e){}
 }
