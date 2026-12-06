@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Lecteur MP3</title>
 <style>
 *{box-sizing:border-box;margin:0}
+html{color-scheme:light dark}
 html,body{background:transparent;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-body{padding:10px}
+body{padding:10px 10px 30px}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 :focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
 .w{--b:linear-gradient(160deg,#ececec,#cfcfcf 55%,#c0c0c0);--wh:radial-gradient(circle at 50% 35%,#fff,#e9e9e9);--ic:#8c8c8c;--ct:radial-gradient(circle at 50% 30%,#f7f7f7,#d9d9d9);--tx:#444;--ring:#f4f4f4;
@@ -67,13 +69,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @media (max-width:500px){
  .w{aspect-ratio:1.3/1}
  .scr{left:3.2%;top:7%;width:56%;height:86%;border-radius:3.2cqw}
- .lcd{padding:3.2cqw}
- .top{flex-direction:column;gap:2cqw;overflow:hidden}
- .art{width:29cqw;height:29cqw;font-size:12cqw;border-radius:2.4cqw}
- .txt{justify-content:flex-start;gap:.8cqw;width:100%}
+ .lcd{padding:3.2cqw;justify-content:center;gap:2.6cqw}
+ .top{flex:none;flex-direction:column;align-items:center;gap:2cqw}
+ .art{width:30cqw;height:30cqw;font-size:12cqw;border-radius:2.4cqw}
+ .txt{justify-content:flex-start;align-items:center;text-align:center;gap:.8cqw;width:100%}
+ .ar{max-width:100%}
  .ti{font-size:4.6cqw;-webkit-line-clamp:2}
  .ar{font-size:4cqw}
- .bar{font-size:3.5cqw;gap:1.8cqw;margin-top:1.6cqw}
+ .bar{font-size:3.5cqw;gap:1.8cqw;margin-top:0}
  .bar span{min-width:9cqw}
  .trk{height:3.4cqw;border-radius:1.7cqw}.trk b{border-radius:1.7cqw}
  .trk{--kw:4cqw}.trk u{width:4cqw;height:4cqw;margin-top:-2cqw}
